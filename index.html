@@ -4,60 +4,102 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Сидикзода Бахтовар | Full-Stack Web Studio</title>
 <style>
-:root{--bg:#040711;--s:rgba(15,23,42,.82);--b:rgba(0,245,160,.28);--p:#00f5a0;--c:#00d9f5;--t:#f8fafc;--m:#94a3b8}
+:root{--bg:#040711;--s:rgba(15,23,42,.85);--b:rgba(0,245,160,.3);--p:#00f5a0;--c:#00d9f5;--t:#f8fafc;--m:#94a3b8}
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;scroll-behavior:smooth}
 body{background:var(--bg);color:var(--t);overflow-x:hidden}
 canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
-.w{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:18px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:var(--s);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:18px;margin-bottom:26px;position:sticky;top:12px;z-index:50}
-.logo{font-weight:900;font-size:1.15rem;background:linear-gradient(90deg,var(--p),var(--c));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.nav-r,.lg{display:flex;align-items:center;gap:10px}
-.lg{background:rgba(255,255,255,.06);border-radius:10px;padding:3px;border:1px solid rgba(255,255,255,.1)}
-.lg button{background:none;border:none;color:var(--m);padding:5px 9px;border-radius:7px;font-size:.75rem;font-weight:800;cursor:pointer}
+.w{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:18px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--s);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.08);border-radius:16px;margin-bottom:24px;position:sticky;top:10px;z-index:50}
+.logo{font-weight:900;font-size:1.1rem;background:linear-gradient(90deg,var(--p),var(--c));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nr,.lg{display:flex;align-items:center;gap:10px}
+.lg{background:rgba(255,255,255,.06);border-radius:9px;padding:3px;border:1px solid rgba(255,255,255,.1)}
+.lg button{background:none;border:none;color:var(--m);padding:4px 8px;border-radius:6px;font-size:.75rem;font-weight:800;cursor:pointer}
 .lg button.act{background:var(--p);color:#040711}
-.btn-s{background:linear-gradient(135deg,var(--p),var(--c));color:#040711;padding:9px 16px;border-radius:11px;font-weight:800;font-size:.82rem;border:none;cursor:pointer}
-.hero,.ab{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding:34px 24px;background:var(--s);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.08);border-radius:28px;margin-bottom:34px;box-shadow:0 25px 60px rgba(0,0,0,.65)}
-@media(min-width:800px){.hero{grid-template-columns:1.35fr .65fr;padding:48px 38px}.ab{grid-template-columns:.75fr 1.25fr}h1{font-size:2.9rem}}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:700;color:var(--p);background:rgba(0,245,160,.1);padding:6px 14px;border-radius:99px;border:1px solid var(--b);margin-bottom:14px}
-.dot{width:8px;height:8px;background:var(--p);border-radius:50%;animation:pl 1.5s infinite}
-@keyframes pl{50%{transform:scale(1.4);opacity:.5}}
-h1{font-size:2.1rem;font-weight:900;line-height:1.15;margin-bottom:10px}
-.typ{font-family:monospace;font-size:1.05rem;color:var(--c);min-height:26px;margin-bottom:16px;font-weight:700}
-.hero p{color:var(--m);font-size:.96rem;line-height:1.62;margin-bottom:22px}
-.soc-row,.cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
-.soc{padding:10px 15px;border-radius:12px;font-size:.84rem;font-weight:700;color:var(--t);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);cursor:pointer}
-.b1{background:linear-gradient(135deg,var(--p),var(--c));color:#040711;font-weight:800;padding:14px 24px;border-radius:14px;border:none;font-size:.94rem;cursor:pointer;box-shadow:0 0 25px rgba(0,245,160,.3)}
-.b2{background:rgba(255,255,255,.05);color:var(--t);font-weight:700;padding:14px 22px;border-radius:14px;border:1px solid rgba(255,255,255,.15);text-decoration:none;font-size:.94rem;cursor:pointer}
-.av-box{text-align:center}
-.avr{width:225px;height:225px;margin:0 auto 14px;border-radius:50%;padding:5px;background:linear-gradient(135deg,var(--p),var(--c));box-shadow:0 0 35px rgba(0,245,160,.35)}
+.bs{background:linear-gradient(135deg,var(--p),var(--c));color:#040711;padding:8px 15px;border-radius:10px;font-weight:800;font-size:.8rem;border:none;cursor:pointer}
+.bx{display:grid;grid-template-columns:1fr;gap:26px;align-items:center;padding:32px 24px;background:var(--s);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.08);border-radius:26px;margin-bottom:32px;box-shadow:0 20px 50px rgba(0,0,0,.65)}
+@media(min-width:800px){.bx.h{grid-template-columns:1.35fr .65fr;padding:44px 36px}.bx.a{grid-template-columns:.75fr 1.25fr}h1{font-size:2.8rem}}
+.bd{display:inline-flex;align-items:center;gap:7px;font-size:.75rem;font-weight:700;color:var(--p);background:rgba(0,245,160,.1);padding:5px 13px;border-radius:99px;border:1px solid var(--b);margin-bottom:12px}
+.dt{width:8px;height:8px;background:var(--p);border-radius:50%;animation:pl 1.5s infinite}@keyframes pl{50%{transform:scale(1.4);opacity:.5}}
+h1{font-size:2.1rem;font-weight:900;line-height:1.15;margin-bottom:8px}
+.tp{font-family:monospace;font-size:1.05rem;color:var(--c);min-height:24px;margin-bottom:14px;font-weight:700}
+p{color:var(--m);font-size:.95rem;line-height:1.6}
+.rw{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.sc{padding:9px 14px;border-radius:11px;font-size:.83rem;font-weight:700;color:var(--t);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);cursor:pointer}
+.sc:hover{border-color:var(--p)}
+.b1{background:linear-gradient(135deg,var(--p),var(--c));color:#040711;font-weight:800;padding:13px 22px;border-radius:13px;border:none;font-size:.92rem;cursor:pointer;box-shadow:0 0 22px rgba(0,245,160,.3)}
+.b2{background:rgba(255,255,255,.05);color:var(--t);font-weight:700;padding:13px 20px;border-radius:13px;border:1px solid rgba(255,255,255,.15);text-decoration:none;font-size:.92rem;cursor:pointer}
+.av{text-align:center}.avr{width:215px;height:215px;margin:0 auto 12px;border-radius:50%;padding:5px;background:linear-gradient(135deg,var(--p),var(--c));box-shadow:0 0 30px rgba(0,245,160,.35)}
 .avr img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:50%}
-.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(0,0,0,.38);padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.08)}
-.st strong{display:block;color:var(--p);font-size:1.1rem}.st span{font-size:.72rem;color:var(--m)}
-.abi{width:100%;max-width:280px;height:310px;margin:0 auto;border-radius:20px;overflow:hidden;border:2px solid var(--b)}
-.abi img{width:100%;height:100%;object-fit:cover}
-.tt{font-size:1.45rem;font-weight:900;margin:34px 0 18px}.tt span{color:var(--p);font-family:monospace}
-.gr{display:grid;grid-template-columns:1fr;gap:18px}
-@media(min-width:750px){.gr{grid-template-columns:repeat(3,1fr)}}
-.cd,.pc{background:var(--s);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.mk{height:150px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(0,0,0,.4);padding:10px;border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+.st strong{display:block;color:var(--p);font-size:1.05rem}.st span{font-size:.7rem;color:var(--m)}
+.abi{width:100%;max-width:270px;height:300px;margin:0 auto;border-radius:18px;overflow:hidden;border:2px solid var(--b)}.abi img{width:100%;height:100%;object-fit:cover}
+.tt{font-size:1.4rem;font-weight:900;margin:30px 0 16px}.tt span{color:var(--p);font-family:monospace}
+.gr{display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:750px){.gr{grid-template-columns:repeat(3,1fr)}}
+.cd,.pc{background:var(--s);border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.mk{height:135px;padding:12px;display:flex;align-items:flex-end}
 .m1{background:linear-gradient(135deg,#1e1b4b,#312e81)}.m2{background:linear-gradient(135deg,#064e3b,#065f46)}.m3{background:linear-gradient(135deg,#3b0764,#581c87)}
-.ui{background:rgba(0,0,0,.42);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.14)}
-.ui h4{font-size:.9rem;margin-bottom:4px}.ui p{font-size:.74rem;color:#cbd5e1}
-.cb{padding:20px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.cb h3{font-size:1.08rem;margin-bottom:8px}.cb p{font-size:.86rem;color:var(--m);line-height:1.5;margin-bottom:14px}
-.cf{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
-.pr{font-weight:800;color:var(--p)}
-.ol{background:rgba(0,245,160,.12);color:var(--p);border:1px solid var(--b);padding:7px 12px;border-radius:9px;font-size:.78rem;font-weight:700;cursor:pointer}
-.pv{background:rgba(255,255,255,.07);color:var(--t);border:1px solid rgba(255,255,255,.15);padding:7px 11px;border-radius:9px;font-size:.78rem;font-weight:700;cursor:pointer}
-.pc{padding:24px}.pc.pop{border:1.5px solid var(--p)}
-.pc h3{font-size:1.15rem;margin-bottom:6px}.pp{font-size:1.7rem;font-weight:900;color:var(--c);margin-bottom:14px}
-.ul{list-style:none;margin-bottom:20px;font-size:.86rem;color:var(--m)}.ul li{margin-bottom:8px}.ul li::before{content:"✓ ";color:var(--p);font-weight:bold}
-.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:100;align-items:center;justify-content:center;padding:16px}
-.mb{background:#0b1120;border:1px solid var(--b);border-radius:24px;max-width:450px;width:100%;padding:26px;position:relative}
-.inp{width:100%;padding:12px 14px;margin:6px 0 14px;border-radius:11px;background:#131c31;border:1px solid rgba(255,255,255,.14);color:#fff}
-footer{text-align:center;padding:30px 0;margin-top:40px;color:var(--m);font-size:.84rem;border-top:1px solid rgba(255,255,255,.08)}
+.ui{background:rgba(0,0,0,.45);padding:10px;border-radius:10px;width:100%;border:1px solid rgba(255,255,255,.12)}.ui h4{font-size:.86rem}.ui p{font-size:.72rem;color:#cbd5e1}
+.cb{padding:18px;flex:1;display:flex;flex-direction:column;justify-content:space-between}.cb h3{font-size:1.05rem;margin-bottom:6px}
+.cf{display:flex;justify-content:space-between;align-items:center;padding-top:10px;margin-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.pr{font-weight:800;color:var(--p)}.ol{background:rgba(0,245,160,.12);color:var(--p);border:1px solid var(--b);padding:6px 11px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer}
+.pv{background:rgba(255,255,255,.07);color:var(--t);border:1px solid rgba(255,255,255,.15);padding:6px 10px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer}
+.pc{padding:22px}.pc.pop{border:1.5px solid var(--p)}.pp{font-size:1.6rem;font-weight:900;color:var(--c);margin:6px 0 12px}
+.ul{list-style:none;margin-bottom:18px;font-size:.85rem;color:var(--m)}.ul li{margin-bottom:7px}.ul li::before{content:"✓ ";color:var(--p)}
+.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;align-items:center;justify-content:center;padding:15px}
+.mb{background:#0b1120;border:1px solid var(--b);border-radius:22px;max-width:420px;width:100%;padding:24px;position:relative}
+.inp{width:100%;padding:11px 13px;margin:6px 0 12px;border-radius:10px;background:#131c31;border:1px solid rgba(255,255,255,.14);color:#fff}
+footer{text-align:center;padding:26px 0;margin-top:36px;color:var(--m);font-size:.82rem;border-top:1px solid rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 <div class="w">
+<nav><div class="logo">&lt;BAXTOVARJON.DEV /&gt;</div><div class="nr"><div class="lg"><button id="l-ru" class="act" onclick="sl('ru')">RU</button><button id="l-tj" onclick="sl('tj')">TJ</button><button id="l-en" onclick="sl('en')">EN</button></div><button class="bs" id="t-nb" onclick="op('Индивидуальный сайт')">Заказать сайт</button></div></nav>
+<section class="bx h">
+<div>
+<div class="bd"><div class="dt"></div><span id="t-bd">ПРИНИМАЮ ЗАКАЗЫ НА РАЗРАБОТКУ</span></div>
+<h1 id="t-nm">Сидикзода Бахтовар</h1>
+<div class="tp"><span id="tp"></span></div>
+<p id="t-ds">Создаю продающие веб-сайты, интернет-магазины, личные бренды и Telegram-ботов под ключ. Современный дизайн, высокая скорость и запуск в Google за 3 дня.</p>
+<div class="rw"><button class="sc" onclick="go('ig')">📸 Instagram (@sidikzoda.b)</button><button class="sc" onclick="go('tg')">✈️ Telegram (@Baxtovarjon)</button><button class="sc" onclick="go('wa')">💬 WhatsApp</button></div>
+<div class="rw"><button class="b1" id="t-c1" onclick="op('Новый веб-сайт')">Заказать разработку ↗</button><a href="#cs" class="b2" id="t-c2">Смотреть кейсы ↓</a></div>
+</div>
+<div class="av"><div class="avr"><img src="EBD9B198-B5F8-4DF3-BCA5-11654629D50E.jpeg" alt="Бахтовар"></div><div class="st"><div><strong>15+</strong><span id="t-s1">Проектов</span></div><div><strong>100%</strong><span id="t-s2">Качество</span></div><div><strong>24/7</strong><span id="t-s3">На связи</span></div></div></div>
+</section>
+<section class="bx a">
+<div class="abi"><img src="03D64FEF-A244-4AD1-B508-393E3FB5D9A5.jpeg" alt="Сидикзода Бахтовар"></div>
+<div><h2 style="font-size:1.45rem;margin-bottom:10px;color:var(--p)" id="t-ah">Почему выбирают мою разработку?</h2><p id="t-ap" style="margin-bottom:14px">Создаю современные веб-решения, которые помогают бизнесу привлекать клиентов и выглядеть достойно в интернете: от чистого кода и 3D-анимаций до подключения домена .COM и вывода в поиск Google.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.85rem"><div style="background:rgba(255,255,255,.04);padding:11px;border-radius:11px"><strong style="color:var(--c)">⚡ Быстрый запуск</strong><br><span style="color:var(--m)">Готовый сайт за 2–5 дней</span></div><div style="background:rgba(255,255,255,.04);padding:11px;border-radius:11px"><strong style="color:var(--c)">📱 100% Адаптивность</strong><br><span style="color:var(--m)">Идеально на ПК и телефоне</span></div></div></div>
+</section>
+<h2 class="tt" id="cs"><span>01.</span> <b id="t-ch">Примеры работ (Кейсы)</b></h2>
+<div class="gr">
+<div class="cd"><div class="mk m1"><div class="ui"><h4>E-COMMERCE SHOP</h4><p>Каталог + корзина + заказ в WhatsApp</p></div></div><div class="cb"><div><h3>Интернет-магазин товаров</h3><p>Онлайн-магазин с удобным каталогом, карточками товаров и заказом в мессенджер.</p></div><div class="cf"><span class="pr">От $80</span><div><button class="pv" onclick="prv('shop')">Обзор</button> <button class="ol" onclick="op('Интернет-магазин')">Заказать →</button></div></div></div></div>
+<div class="cd"><div class="mk m2"><div class="ui"><h4>BUSINESS LANDING</h4><p>Высокая конверсия + SEO + скорость</p></div></div><div class="cb"><div><h3>Продающий сайт для бизнеса</h3><p>Одностраничный сайт с анимациями, прайс-листом и формой заявки для клиентов.</p></div><div class="cf"><span class="pr">От $50</span><div><button class="pv" onclick="prv('biz')">Обзор</button> <button class="ol" onclick="op('Сайт для бизнеса')">Заказать →</button></div></div></div></div>
+<div class="cd"><div class="mk m3"><div class="ui"><h4>PERSONAL PORTFOLIO</h4><p>3D-анимация + домен .COM</p></div></div><div class="cb"><div><h3>Личный сайт-портфолио</h3><p>Имиджевый сайт для экспертов и блогеров с подключением соцсетей и Google.</p></div><div class="cf"><span class="pr">От $35</span><div><button class="pv" onclick="prv('port')">Обзор</button> <button class="ol" onclick="op('Личный сайт-портфолио')">Заказать →</button></div></div></div></div>
+</div>
+<h2 class="tt"><span>02.</span> <b id="t-ph">Тарифы на разработку</b></h2>
+<div class="gr">
+<div class="pc"><h3>Старт (Визитка)</h3><div class="pp">$35</div><ul class="ul"><li>Современный дизайн</li><li>Адаптация под телефон и ПК</li><li>Кнопки Instagram, WhatsApp, TG</li><li>Добавление в поиск Google</li></ul><button class="b1" style="width:100%" onclick="op('Тариф Старт ($35)')">Выбрать</button></div>
+<div class="pc pop"><h3>Бизнес / Магазин</h3><div class="pp">$75</div><ul class="ul"><li>Многостраничный сайт / каталог</li><li>3D-анимации и интерактив</li><li>Форма приёма заявок</li><li>Подключение домена .COM</li></ul><button class="b1" style="width:100%" onclick="op('Тариф Бизнес ($75)')">Заказать проект</button></div>
+<div class="pc"><h3>VIP Под Ключ</h3><div class="pp">$120+</div><ul class="ul"><li>Сложный проект + Telegram-бот</li><li>Индивидуальный UI/UX дизайн</li><li>Полная SEO-оптимизация</li><li>Поддержка 30 дней</li></ul><button class="b1" style="width:100%" onclick="op('Тариф VIP ($120+)')">Обсудить</button></div>
+</div>
+<footer><strong>SIDIKZODA BAXTOVAR — РАЗРАБОТКА ВЕБ-САЙТОВ ПОД КЛЮЧ</strong><br><br>WhatsApp: +992 988 99 99 35 • Telegram: @Baxtovarjon • Instagram: @sidikzoda.b</footer>
+</div>
+<div class="mod" id="md"><div class="mb"><button onclick="cl()" style="position:absolute;top:14px;right:16px;background:none;border:none;color:#94a3b8;font-size:1.3rem;cursor:pointer">✕</button><h3 id="mt" style="margin-bottom:8px;color:var(--p)">Оформить заказ</h3><p id="mds" style="font-size:.85rem;color:var(--m);margin-bottom:12px"></p><div id="mf"><input id="sv" class="inp" readonly><input id="nm" class="inp" placeholder="Ваше имя"><input id="ph" class="inp" placeholder="Ваш телефон или @username"><button class="b1" style="width:100%;margin-bottom:8px" onclick="wa()">Отправить в WhatsApp 💬</button><button class="b2" style="width:100%" onclick="go('tg')">Написать в Telegram ✈️</button></div></div></div>
+<script>
+const H="https://";
+function go(k){const u={ig:H+"https://instagram.com",tg:H+"t.me/Baxtovarjon",wa:H+"wa.me/992988999935"};window.open(u[k],"_blank")}
+const dc={
+ru:{nb:"Заказать сайт",bd:"ПРИНИМАЮ ЗАКАЗЫ НА РАЗРАБОТКУ",nm:"Сидикзода Бахтовар",ds:"Создаю продающие веб-сайты, интернет-магазины, личные бренды и Telegram-ботов под ключ. Современный дизайн, высокая скорость и запуск в Google за 3 дня.",c1:"Заказать разработку ↗",c2:"Смотреть кейсы ↓",s1:"Проектов",s2:"Качество",s3:"На связи",ah:"Почему выбирают мою разработку?",ap:"Создаю современные веб-решения, которые помогают бизнесу привлекать клиентов и выглядеть достойно в интернете: от чистого кода и 3D-анимаций до подключения домена .COM и вывода в поиск Google.",ch:"Примеры работ (Кейсы)",ph:"Тарифы на разработку"},
+tj:{nb:"Фармоиши сайт",bd:"ФАРМОИШҲОРО БАРОИ СОХТАНИ САЙТ ҚАБУЛ МЕКУНАМ",nm:"Сидиқзода Бахтовар",ds:"Сомонаҳои муосир, мағозаҳои онлайнӣ, саҳифаҳои шахсӣ ва ботҳои Telegram-ро бо дизайни баланд ва суръати тез месозам.",c1:"Фармоиш додан ↗",c2:"Намунаи корҳо ↓",s1:"Лоиҳаҳо",s2:"Сифат",s3:"Дар тамос",ah:"Чаро сохтани сайтро ба ман месупоранд?",ap:"Ман сомонаҳоеро месозам, ки ба тиҷорати шумо муштариёни нав меоранд. Ҳар як лоиҳа бо коди тоза, аниматсияҳои 3D ва пайваст ба Google омода мешавад.",ch:"Намунаи корҳо (Кейсҳо)",ph:"Нархномаи хизматрасониҳо"},
+en:{nb:"Order Website",bd:"AVAILABLE FOR FREELANCE PROJECTS",nm:"Sidikzoda Baxtovar",ds:"I build high-converting websites, e-commerce stores, personal portfolios, and Telegram bots from scratch with modern 3D animations.",c1:"Start a Project ↗",c2:"View Cases ↓",s1:"Projects",s2:"Quality",s3:"Support",ah:"Why work with me?",ap:"I craft fast, responsive, and visually stunning web platforms designed to grow your business and personal brand online.",ch:"Featured Work (Cases)",ph:"Development Pricing"}
+};
+function sl(l){document.querySelectorAll(".lg button").forEach(b=>b.classList.remove("act"));document.getElementById("l-"+l).classList.add("act");const d=dc[l];["nb","bd","nm","ds","c1","c2","s1","s2","s3","ah","ap","ch","ph"].forEach(k=>document.getElementById("t-"+k).textContent=d[k])}
+const r=["Full-Stack Web Developer","UI/UX & 3D Web Designer","Python & Telegram Bot Creator"];let i=0,j=0,d=0,el=document.getElementById("tp");setInterval(()=>{let c=r[i];el.textContent=d?c.slice(0,--j):c.slice(0,++j);if(!d&&j==c.length)d=1;else if(d&&j==0){d=0;i=(i+1)%r.length}},85);
+function op(s){document.getElementById("mt").textContent="Оформить заказ";document.getElementById("mds").textContent="Заполните данные — заявка откроется в чате со мной.";document.getElementById("mf").style.display="block";document.getElementById("sv").value=s;document.getElementById("md").style.display="flex"}
+function prv(t){const m={shop:"Включает: главную страницу, каталог с фильтрами, корзину товаров и быстрый заказ в WhatsApp.",biz:"Включает: продающий первый экран, блок преимуществ, интерактивный прайс-лист и форму заявки.",port:"Включает: 3D-анимацию фона, фотогалерею, кнопки всех соцсетей, домен .COM и поиск Google."};document.getElementById("mt").textContent="Детали проекта";document.getElementById("mds").textContent=m[t];document.getElementById("mf").style.display="none";document.getElementById("md").style.display="flex"}
+function cl(){document.getElementById("md").style.display="none"}
+function wa(){let s=document.getElementById("sv").value,n=document.getElementById("nm").value||"Клиент",p=document.getElementById("ph").value||"-";window.open(H+"wa.me/992988999935?text="+encodeURIComponent("Здравствуйте, Бахтовар! Заказ: "+s+". Имя: "+n+", Контакт: "+p),"_blank")}
+const cv=document.getElementById("cv"),x=cv.getContext("2d");let w,h,p=[];function rs(){w=cv.width=innerWidth;h=cv.height=innerHeight}addEventListener("resize",rs);rs();for(let k=0;k<60;k++)p.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.7,vy:(Math.random()-.5)*.7});(function an(){x.clearRect(0,0,w,h);for(let a=0;a<p.length;a++){let q=p[a];q.x+=q.vx;q.y+=q.vy;if(q.x<0||q.x>w)q.vx*=-1;if(q.y<0||q.y>h)q.vy*=-1;x.beginPath();x.arc(q.x,q.y,1.6,0,7);x.fillStyle="#00f5a0";x.fill();for(let b=a+1;b<p.length;b++){let u=p[b],ds=Math.hypot(q.x-u.x,q.y-u.y);if(ds<125){x.beginPath();x.strokeStyle="rgba(0,217,245,"+(1-ds/125)+")";x.lineWidth=.5;x.moveTo(q.x,q.y);x.lineTo(u.x,u.y);x.stroke()}}}requestAnimationFrame(an)})();
+</script>
+</body>
+</html>
