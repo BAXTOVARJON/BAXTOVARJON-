@@ -47,6 +47,8 @@ footer{position:relative;z-index:1;text-align:center;padding:20px;color:var(--m)
   </div>
   <button class="btn" style="padding:8px 15px;font-size:.82rem" onclick="op('Новый проект')">Заказать ↗</button>
 </header>
+<button class="tab" onclick="pg('srv',this)">🛠 Этапы</button>
+<button class="tab" onclick="pg('faq',this)">❓ FAQ и Отзывы</button>
 
 <div id="home" class="page act">
   <div class="bento">
@@ -161,7 +163,68 @@ footer{position:relative;z-index:1;text-align:center;padding:20px;color:var(--m)
   </div>
 </div>
 </div>
-<footer>SIDIKZODA BAXTOVAR — РАЗРАБОТКА ВЕБ-САЙТОВ ПОД КЛЮЧ • © 2026</footer>
+<footer>SIDIKZODA BAXTOVAR — РАЗРАБОТКА ВЕБ-САЙТОВ ПОД КЛЮЧ • © 2026</footer><div id="srv" class="page">
+  <div class="bento">
+    <div class="box c12">
+      <h2 style="color:var(--p);margin-bottom:6px">Как мы создаём ваш проект (4 этапа)</h2>
+      <p>Прозрачный процесс работы от первой идеи до запуска вашего сайта в поиске Google.</p>
+    </div>
+    <div class="box c6">
+      <div class="badge">ЭТАП 01</div>
+      <h3 style="margin-bottom:8px">Анализ и прототип</h3>
+      <p>Изучаем ваш бизнес, подбираем структуру, цвета и функции, которые принесут максимум клиентов.</p>
+    </div>
+    <div class="box c6">
+      <div class="badge">ЭТАП 02</div>
+      <h3 style="margin-bottom:8px">Современный UI/UX дизайн</h3>
+      <p>Создаём стильный интерфейс с 3D-эффектами, удобный как на iPhone/Android, так и на компьютерах.</p>
+    </div>
+    <div class="box c6">
+      <div class="badge">ЭТАП 03</div>
+      <h3 style="margin-bottom:8px">Программирование и интеграции</h3>
+      <p>Пишем чистый код, подключаем корзину, формы заявок, кнопки WhatsApp, Telegram и Instagram.</p>
+    </div>
+    <div class="box c6">
+      <div class="badge">ЭТАП 04</div>
+      <h3 style="margin-bottom:8px">Запуск, домен и Google SEO</h3>
+      <p>Помогаем оформить личный домен (.COM или .TJ), настраиваем SSL-защиту и добавляем сайт в Google.</p>
+    </div>
+  </div>
+</div>
+
+<div id="faq" class="page">
+  <div class="bento">
+    <div class="box c6">
+      <h3 style="color:var(--p);margin-bottom:14px">Частые вопросы (FAQ)</h3>
+      <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)">
+        <strong>⏱ За сколько дней будет готов сайт?</strong>
+        <p style="font-size:.86rem;margin-top:4px">Визитка или лендинг — 2–3 дня. Интернет-магазин или проект с ботом — 4–7 дней.</p>
+      </div>
+      <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)">
+        <strong>🌐 Поможете купить домен .COM / .TJ?</strong>
+        <p style="font-size:.86rem;margin-top:4px">Да, полностью помогаю с регистрацией домена на ваше имя, подключением хостинга и выводом в Google.</p>
+      </div>
+      <div>
+        <strong>🛠 Есть ли гарантия после сдачи?</strong>
+        <p style="font-size:.86rem;margin-top:4px">Да, 30 дней бесплатной технической поддержки и консультаций по работе сайта.</p>
+      </div>
+    </div>
+    <div class="box c6" style="display:flex;flex-direction:column;gap:12px">
+      <h3 style="color:var(--g);margin-bottom:2px">Отзывы клиентов</h3>
+      <div style="background:rgba(255,255,255,.04);padding:14px;border-radius:14px">
+        <div style="color:#facc15;font-size:.85rem">★★★★★</div>
+        <p style="font-size:.85rem;margin:6px 0">«Бахтовар сделал сайт для нашего магазина за 3 дня. Дизайн пушка, клиенты сразу начали писать в WhatsApp!»</p>
+        <strong style="font-size:.8rem;color:var(--p)">— Амиршоҳ, Душанбе</strong>
+      </div>
+      <div style="background:rgba(255,255,255,.04);padding:14px;border-radius:14px">
+        <div style="color:#facc15;font-size:.85rem">★★★★★</div>
+        <p style="font-size:.85rem;margin:6px 0">«Очень ответственный программист. Настроил домен, SEO в Google и Telegram-бота под ключ.»</p>
+        <strong style="font-size:.8rem;color:var(--p)">— Фаррух, Предприниматель</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="mod" id="md"><div class="mb"><button onclick="cl()" style="position:absolute;top:14px;right:16px;background:none;border:none;color:#94a3b8;font-size:1.3rem;cursor:pointer">✕</button><h3 style="margin-bottom:10px;color:var(--p)">Оформить заказ</h3><input id="sv" class="inp" readonly><input id="nm" class="inp" placeholder="Ваше имя"><input id="ph" class="inp" placeholder="Ваш телефон или @username"><button class="btn" style="width:100%;margin-bottom:8px" onclick="wa()">Отправить в WhatsApp 💬</button><button class="btn2" style="width:100%" onclick="go('tg')">Написать в Telegram ✈️</button></div></div>
 <script>
 const H="https://";
