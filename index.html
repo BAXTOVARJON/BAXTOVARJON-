@@ -126,3 +126,28 @@ const cv=document.getElementById("cv"),x=cv.getContext("2d");let w,h,p=[];functi
     <p style="margin-top:10px;font-size:.86rem">После сдачи проекта я бесплатно консультирую и помогаю с техническими вопросами в течение 30 дней.</p>
   </details>
 </div>
+<h2 class="tt"><span>05.</span> <b>Калькулятор стоимости сайта</b></h2>
+<div class="bx" style="grid-template-columns:1fr;gap:16px">
+  <p>Выберите нужные функции, чтобы узнать точную стоимость вашего проекта:</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px" id="calc-opts">
+    <label style="background:rgba(255,255,255,.04);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);cursor:pointer;display:flex;align-items:center;gap:8px"><input type="checkbox" value="35" checked onchange="calc()"> Сайт-визитка ($35)</label>
+    <label style="background:rgba(255,255,255,.04);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);cursor:pointer;display:flex;align-items:center;gap:8px"><input type="checkbox" value="40" onchange="calc()"> Каталог / Магазин (+$40)</label>
+    <label style="background:rgba(255,255,255,.04);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);cursor:pointer;display:flex;align-items:center;gap:8px"><input type="checkbox" value="20" onchange="calc()"> 3D-анимации и эффекты (+$20)</label>
+    <label style="background:rgba(255,255,255,.04);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);cursor:pointer;display:flex;align-items:center;gap:8px"><input type="checkbox" value="30" onchange="calc()"> Telegram-бот для заявок (+$30)</label>
+    <label style="background:rgba(255,255,255,.04);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);cursor:pointer;display:flex;align-items:center;gap:8px"><input type="checkbox" value="15" onchange="calc()"> Домен .COM + Google SEO (+$15)</label>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)">
+    <div style="font-size:1.3rem;font-weight:900">Итого: <span id="tot-pr" style="color:var(--p)">$35</span></div>
+    <button class="b1" onclick="op('Расчёт по калькулятору: ' + document.getElementById('tot-pr').textContent)">Заказать по этой цене ↗</button>
+  </div>
+</div>
+
+<h2 class="tt"><span>06.</span> <b>Отзывы клиентов</b></h2>
+<div class="gr">
+  <div class="pc"><div style="color:#facc15;margin-bottom:8px">★★★★★</div><p style="font-size:.86rem;margin-bottom:12px">«Бахтовар сделал сайт для нашего магазина за 3 дня. Дизайн пушка, клиенты сразу начали писать в WhatsApp!»</p><strong style="font-size:.85rem;color:var(--c)">— Амиршоҳ, Душанбе</strong></div>
+  <div class="pc"><div style="color:#facc15;margin-bottom:8px">★★★★★</div><p style="font-size:.86rem;margin-bottom:12px">«Очень ответственный программист. Помог купить домен .com, настроил всё под ключ и объяснил, как пользоваться.»</p><strong style="font-size:.85rem;color:var(--c)">— Фаррух, Бизнес-проект</strong></div>
+  <div class="pc"><div style="color:#facc15;margin-bottom:8px">★★★★★</div><p style="font-size:.86rem;margin-bottom:12px">«Заказывал сайт-портфолио и Telegram-бота. Всё работает быстро, без ошибок, выглядит дорого и современно.»</p><strong style="font-size:.85rem;color:var(--c)">— Дилшод, Предприниматель</strong></div>
+</div>
+
+<button onclick="op('Быстрая заявка с сайта')" style="position:fixed;bottom:20px;right:20px;z-index:90;background:linear-gradient(135deg,var(--p),var(--c));color:#040711;border:none;border-radius:99px;padding:14px 20px;font-weight:900;font-size:.88rem;box-shadow:0 0 25px rgba(0,245,160,.5);cursor:pointer">💬 Написать мне</button>
+function calc(){let sum=0;document.querySelectorAll("#calc-opts input:checked").forEach(c=>sum+=Number(c.value));document.getElementById("tot-pr").textContent="$"+sum}
