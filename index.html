@@ -134,3 +134,49 @@ const cv=document.getElementById("cv"),x=cv.getContext("2d");let w,h,p=[];functi
 
 <button onclick="op('Быстрая заявка с сайта')" style="position:fixed;bottom:20px;right:20px;z-index:90;background:linear-gradient(135deg,var(--p),var(--c));color:#040711;border:none;border-radius:99px;padding:14px 20px;font-weight:900;font-size:.88rem;box-shadow:0 0 25px rgba(0,245,160,.5);cursor:pointer">💬 Написать мне</button>
 function calc(){let sum=0;document.querySelectorAll("#calc-opts input:checked").forEach(c=>sum+=Number(c.value));document.getElementById("tot-pr").textContent="$"+sum}
+<h2 class="tt"><span>06.</span> <b>Проекты в поиске Google (Живые кейсы)</b></h2>
+<p style="margin-bottom:18px">Мы не просто создаём сайты — мы выводим их в Google, чтобы клиенты находили ваш бизнес по поиску:</p>
+
+<div class="gr" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+  <div class="cd">
+    <div style="background:#0f172a;padding:14px;border-bottom:1px solid rgba(255,255,255,.08)">
+      <div style="font-size:.72rem;color:#94a3b8;margin-bottom:4px">🔍 Google Поиск • Индексировано</div>
+      <div style="color:#60a5fa;font-size:.95rem;font-weight:700">ArusDomod.shop — Свадебный салон и каталог</div>
+      <div style="color:#34d399;font-size:.75rem">https://arusdomod.shop</div>
+    </div>
+    <div class="cb">
+      <div>
+        <h3>Онлайн-каталог «Арус Домод»</h3>
+        <p>Полноценный веб-сайт с каталогом товаров, быстрой загрузкой на смартфонах и прямой связью с клиентами.</p>
+      </div>
+      <div class="cf">
+        <a href="https://arusdomod.shop" target="_blank" class="pv" style="text-decoration:none">Открыть сайт ↗</a>
+        <button class="ol" onclick="op('Сайт по примеру ArusDomod.shop')">Заказать такой же</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cd">
+    <div style="background:#0f172a;padding:14px;border-bottom:1px solid rgba(255,255,255,.08)">
+      <div style="font-size:.72rem;color:#94a3b8;margin-bottom:4px">🔍 Google Поиск • Индексировано</div>
+      <div style="color:#60a5fa;font-size:.95rem;font-weight:700">Baxtovarjon Dev — Разработка сайтов под ключ</div>
+      <div style="color:#34d399;font-size:.75rem">https://vercel.app</div>
+    </div>
+    <div class="cb">
+      <div>
+        <h3>IT-студия и личный бренд</h3>
+        <p>Современный сайт с 3D-анимацией, мультиязычностью (RU/TJ/EN) и мгновенным приёмом заявок.</p>
+      </div>
+      <div class="cf">
+        <span class="pr" style="font-size:.8rem">● В топе Google</span>
+        <button class="ol" onclick="op('Личный бренд / IT-сайт')">Хочу такой же</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bx" style="margin-top:24px;grid-template-columns:1fr;text-align:center;border:1px solid var(--b)">
+  <h3 style="color:var(--p);font-size:1.3rem">🚀 Готовы запустить свой сайт в Google?</h3>
+  <p style="max-width:600px;margin:8px auto 16px">Мы берём на себя всё: разработку дизайна, программирование, покупку домена (.COM / .TJ) и регистрацию в Google Search Console.</p>
+  <div><button class="b1" onclick="op('Запуск сайта в Google под ключ')">Обсудить проект в WhatsApp ↗</button></div>
+</div>
