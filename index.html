@@ -4,20 +4,21 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Сидикзода Бахтовар | Full-Stack Web Studio</title>
 <style>
-:root{--bg:#060913;--s:rgba(17,25,40,.85);--b:rgba(56,189,248,.28);--p:#38bdf8;--g:#34d399;--t:#f8fafc;--m:#94a3b8}
+:root{--bg:#060913;--s:rgba(17,25,40,.84);--b:rgba(56,189,248,.28);--p:#38bdf8;--g:#34d399;--t:#f8fafc;--m:#94a3b8}
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at top right,#0f172a,#060913 60%);color:var(--t);min-height:100vh;display:flex;flex-direction:column}
-.w{max-width:1120px;width:100%;margin:0 auto;padding:18px;flex:1}
+body{background:radial-gradient(circle at top right,#0f172a,#060913 65%);color:var(--t);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+#bg-cv{position:fixed;inset:0;z-index:0;pointer-events:none}
+.w{position:relative;z-index:1;max-width:1120px;width:100%;margin:0 auto;padding:18px;flex:1}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:var(--s);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:18px;margin-bottom:24px}
 .logo{font-weight:900;font-size:1.15rem;background:linear-gradient(90deg,var(--p),var(--g));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;background:rgba(0,0,0,.3);padding:5px;border-radius:12px}
-.tab{background:none;border:none;color:var(--m);padding:8px 14px;border-radius:9px;font-size:.84rem;font-weight:700;cursor:pointer;transition:.2s}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;background:rgba(0,0,0,.35);padding:5px;border-radius:12px}
+.tab{background:none;border:none;color:var(--m);padding:8px 13px;border-radius:9px;font-size:.83rem;font-weight:700;cursor:pointer;transition:.2s}
 .tab.act,.tab:hover{background:linear-gradient(135deg,var(--p),var(--g));color:#060913}
 .page{display:none;animation:fade .35s ease}.page.act{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .bento{display:grid;grid-template-columns:1fr;gap:18px}
 @media(min-width:820px){.bento{grid-template-columns:repeat(12,1fr)}.c8{grid-column:span 8}.c4{grid-column:span 4}.c6{grid-column:span 6}.c12{grid-column:span 12}}
-.box{background:var(--s);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:26px;box-shadow:0 15px 40px rgba(0,0,0,.45)}
+.box{background:var(--s);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:26px;box-shadow:0 15px 40px rgba(0,0,0,.45)}
 .badge{display:inline-flex;align-items:center;gap:7px;font-size:.75rem;font-weight:700;color:var(--g);background:rgba(52,211,153,.1);padding:5px 12px;border-radius:99px;border:1px solid rgba(52,211,153,.3);margin-bottom:14px}
 h1{font-size:2.2rem;font-weight:900;line-height:1.15;margin-bottom:10px}@media(min-width:820px){h1{font-size:2.8rem}}
 p{color:var(--m);font-size:.94rem;line-height:1.6}
@@ -29,19 +30,20 @@ p{color:var(--m);font-size:.94rem;line-height:1.6}
 .mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;align-items:center;justify-content:center;padding:15px}
 .mb{background:#0f172a;border:1px solid var(--b);border-radius:22px;max-width:420px;width:100%;padding:24px;position:relative}
 .inp{width:100%;padding:11px 13px;margin:6px 0 12px;border-radius:10px;background:#1e293b;border:1px solid rgba(255,255,255,.14);color:#fff}
-footer{text-align:center;padding:20px;color:var(--m);font-size:.82rem;border-top:1px solid rgba(255,255,255,.08)}
+footer{position:relative;z-index:1;text-align:center;padding:20px;color:var(--m);font-size:.82rem;border-top:1px solid rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
-  <canvas id="bg-cv" style="position:fixed;inset:0;z-index:-1;pointer-events:none"></canvas>
+<canvas id="bg-cv"></canvas>
 <div class="w">
 <header>
-  <div class="logo">&lt;BAXTOVARJON.DEV /&gt;</div>
+  <div class="logo">&lt;BAXTOVARJON.777 /&gt;</div>
   <div class="tabs">
     <button class="tab act" onclick="pg('home',this)">🏠 Главная</button>
     <button class="tab" onclick="pg('cases',this)">💼 Кейсы и Google</button>
     <button class="tab" onclick="pg('prices',this)">💎 Цены (TJS)</button>
     <button class="tab" onclick="pg('about',this)">👨‍💻 Обо мне</button>
+    <button class="tab" onclick="pg('term',this)">💻 Терминал</button>
   </div>
   <button class="btn" style="padding:8px 15px;font-size:.82rem" onclick="op('Новый проект')">Заказать ↗</button>
 </header>
@@ -52,7 +54,8 @@ footer{text-align:center;padding:20px;color:var(--m);font-size:.82rem;border-top
       <div>
         <div class="badge">● ПРИНИМАЮ ЗАКАЗЫ В ДУШАНБЕ И ОНЛАЙН</div>
         <h1>Сидикзода Бахтовар</h1>
-        <p style="margin:12px 0 22px">Создаю современные веб-сайты, интернет-магазины, личные бренды и Telegram-ботов под ключ. Индивидуальный дизайн, высокая скорость и вывод вашего бизнеса в поиск Google за 3 дня.</p>
+        <div id="live-role" style="font-family:monospace;color:var(--p);font-weight:700;min-height:24px;margin-bottom:10px">Full-Stack Веб-Разработчик</div>
+        <p style="margin-bottom:22px">Создаю современные веб-сайты, интернет-магазины, личные бренды и Telegram-ботов под ключ. Индивидуальный дизайн, высокая скорость и вывод вашего бизнеса в поиск Google за 3 дня.</p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px">
         <button class="btn" onclick="op('Разработка сайта под ключ')">Обсудить проект ↗</button>
@@ -76,7 +79,7 @@ footer{text-align:center;padding:20px;color:var(--m);font-size:.82rem;border-top
       <h3>ArusDomod.shop — Онлайн-каталог</h3>
       <p style="margin:10px 0 18px">Полноценный интернет-магазин и каталог для свадебного салона. Удобный просмотр на смартфоне и быстрый заказ в WhatsApp.</p>
       <div style="display:flex;gap:10px">
-        <a href="https://arusdomod.shop" target="_blank" class="btn2">Открыть сайт ↗</a>
+        <button class="btn2" onclick="go('ad')">Открыть сайт ↗</button>
         <button class="btn" onclick="op('Сайт по примеру ArusDomod.shop')">Заказать такой же</button>
       </div>
     </div>
@@ -144,25 +147,37 @@ footer{text-align:center;padding:20px;color:var(--m);font-size:.82rem;border-top
     </div>
   </div>
 </div>
+
+<div id="term" class="page">
+  <div class="box" style="background:#050811;border:1px solid var(--g);font-family:monospace">
+    <div style="display:flex;gap:6px;margin-bottom:14px"><span style="width:12px;height:12px;border-radius:50%;background:#ef4444;display:inline-block"></span><span style="width:12px;height:12px;border-radius:50%;background:#f59e0b;display:inline-block"></span><span style="width:12px;height:12px;border-radius:50%;background:#10b981;display:inline-block"></span><span style="color:var(--m);font-size:.8rem;margin-left:8px">baxtovarjon@dushanbe-server:~</span></div>
+    <p style="color:var(--g);margin-bottom:14px">Нажмите на команду ниже для запуска диагностики:</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+      <button class="btn2" style="font-family:monospace;font-size:.82rem" onclick="cmd('who')">$ whoami</button>
+      <button class="btn2" style="font-family:monospace;font-size:.82rem" onclick="cmd('skl')">$ cat skills.txt</button>
+      <button class="btn2" style="font-family:monospace;font-size:.82rem" onclick="cmd('sts')">$ ping status</button>
+    </div>
+    <div id="tout" style="background:rgba(0,0,0,.5);padding:16px;border-radius:12px;color:#a7f3d0;min-height:90px;white-space:pre-line">Система готова к работе...</div>
+  </div>
+</div>
 </div>
 <footer>SIDIKZODA BAXTOVAR — РАЗРАБОТКА ВЕБ-САЙТОВ ПОД КЛЮЧ • © 2026</footer>
 <div class="mod" id="md"><div class="mb"><button onclick="cl()" style="position:absolute;top:14px;right:16px;background:none;border:none;color:#94a3b8;font-size:1.3rem;cursor:pointer">✕</button><h3 style="margin-bottom:10px;color:var(--p)">Оформить заказ</h3><input id="sv" class="inp" readonly><input id="nm" class="inp" placeholder="Ваше имя"><input id="ph" class="inp" placeholder="Ваш телефон или @username"><button class="btn" style="width:100%;margin-bottom:8px" onclick="wa()">Отправить в WhatsApp 💬</button><button class="btn2" style="width:100%" onclick="go('tg')">Написать в Telegram ✈️</button></div></div>
 <script>
 const H="https://";
 function pg(id,btn){document.querySelectorAll(".page").forEach(p=>p.classList.remove("act"));document.querySelectorAll(".tab").forEach(t=>t.classList.remove("act"));document.getElementById(id).classList.add("act");if(btn)btn.classList.add("act")}
-function go(k){const u={ig:H+"https://instagram.com",tg:H+"t.me/Baxtovarjon",wa:H+"wa.me/992988999935"};window.open(u[k],"_blank")}
+function go(k){const u={ig:H+"https://instagram.com",tg:H+"t.me/Baxtovarjon",wa:H+"wa.me/992988999935",ad:H+"arusdomod.shop"};window.open(u[k],"_blank")}
 function op(s){document.getElementById("sv").value=s;document.getElementById("md").style.display="flex"}
 function cl(){document.getElementById("md").style.display="none"}
 function wa(){let s=document.getElementById("sv").value,n=document.getElementById("nm").value||"Клиент",p=document.getElementById("ph").value||"-";window.open(H+"wa.me/992988999935?text="+encodeURIComponent("Здравствуйте, Бахтовар! Заказ: "+s+". Имя: "+n+", Контакт: "+p),"_blank")}
-</script>
-  const cv=document.getElementById("bg-cv"),ctx=cv.getContext("2d");let w,h,pts=[];
+function cmd(k){const m={who:"Имя: Сидикзода Бахтовар\nГород: Душанбе, Таджикистан\nОпыт: Разработка сайтов, магазинов и ботов под ключ.",skl:"Стек: HTML5, CSS3, JavaScript, React, Python, Telegram API, Vercel, SEO.",sts:"Статус: Свободен для новых проектов!\nWhatsApp: +992 988 99 99 35\nTelegram: @Baxtovarjon"};document.getElementById("tout").textContent=m[k]}
+const cv=document.getElementById("bg-cv"),ctx=cv.getContext("2d");let w,h,pts=[];
 function rsz(){w=cv.width=innerWidth;h=cv.height=innerHeight}addEventListener("resize",rsz);rsz();
 for(let i=0;i<55;i++)pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6});
-(function loop(){ctx.clearRect(0,0,w,h);for(let i=0;i<pts.length;i++){let p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,7);ctx.fillStyle="rgba(56,189,248,0.65)";ctx.fill();for(let j=i+1;j<pts.length;j++){let q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){ctx.beginPath();ctx.strokeStyle="rgba(52,211,153,"+(1-d/120)*0.4+")";ctx.lineWidth=.6;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}}requestAnimationFrame(loop)})();
-
-const titles=["Full-Stack Веб-Разработчик","Создание сайтов под ключ в Душанбе","Вывод вашего бизнеса в поиск Google","Разработка интернет-магазинов и ботов"];
-let ti=0,ci=0,del=false,h3=document.querySelector("#home .c4 h3");
-if(h3){setInterval(()=>{let cur=titles[ti];h3.textContent=del?cur.slice(0,--ci):cur.slice(0,++ci);if(!del&&ci===cur.length){del=true;setTimeout(()=>{},1200)}else if(del&&ci===0){del=false;ti=(ti+1)%titles.length}},85)}
-
+(function loop(){ctx.clearRect(0,0,w,h);for(let i=0;i<pts.length;i++){let p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,7);ctx.fillStyle="rgba(56,189,248,0.75)";ctx.fill();for(let j=i+1;j<pts.length;j++){let q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<125){ctx.beginPath();ctx.strokeStyle="rgba(52,211,153,"+(1-d/125)*0.45+")";ctx.lineWidth=.6;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}}requestAnimationFrame(loop)})();
+const rl=["Full-Stack Веб-Разработчик","Создание сайтов под ключ в Душанбе","Вывод вашего бизнеса в поиск Google","Интернет-магазины и Telegram-боты"];
+let ti=0,ci=0,del=false,lr=document.getElementById("live-role");
+setInterval(()=>{let cur=rl[ti];lr.textContent=del?cur.slice(0,--ci):cur.slice(0,++ci);if(!del&&ci===cur.length)del=true;else if(del&&ci===0){del=false;ti=(ti+1)%rl.length}},85);
+</script>
 </body>
 </html>
