@@ -33,6 +33,7 @@ footer{text-align:center;padding:20px;color:var(--m);font-size:.82rem;border-top
 </style>
 </head>
 <body>
+  <canvas id="bg-cv" style="position:fixed;inset:0;z-index:-1;pointer-events:none"></canvas>
 <div class="w">
 <header>
   <div class="logo">&lt;BAXTOVARJON.DEV /&gt;</div>
@@ -154,5 +155,14 @@ function op(s){document.getElementById("sv").value=s;document.getElementById("md
 function cl(){document.getElementById("md").style.display="none"}
 function wa(){let s=document.getElementById("sv").value,n=document.getElementById("nm").value||"Клиент",p=document.getElementById("ph").value||"-";window.open(H+"wa.me/992988999935?text="+encodeURIComponent("Здравствуйте, Бахтовар! Заказ: "+s+". Имя: "+n+", Контакт: "+p),"_blank")}
 </script>
+  const cv=document.getElementById("bg-cv"),ctx=cv.getContext("2d");let w,h,pts=[];
+function rsz(){w=cv.width=innerWidth;h=cv.height=innerHeight}addEventListener("resize",rsz);rsz();
+for(let i=0;i<55;i++)pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6});
+(function loop(){ctx.clearRect(0,0,w,h);for(let i=0;i<pts.length;i++){let p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,7);ctx.fillStyle="rgba(56,189,248,0.65)";ctx.fill();for(let j=i+1;j<pts.length;j++){let q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){ctx.beginPath();ctx.strokeStyle="rgba(52,211,153,"+(1-d/120)*0.4+")";ctx.lineWidth=.6;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}}requestAnimationFrame(loop)})();
+
+const titles=["Full-Stack Веб-Разработчик","Создание сайтов под ключ в Душанбе","Вывод вашего бизнеса в поиск Google","Разработка интернет-магазинов и ботов"];
+let ti=0,ci=0,del=false,h3=document.querySelector("#home .c4 h3");
+if(h3){setInterval(()=>{let cur=titles[ti];h3.textContent=del?cur.slice(0,--ci):cur.slice(0,++ci);if(!del&&ci===cur.length){del=true;setTimeout(()=>{},1200)}else if(del&&ci===0){del=false;ti=(ti+1)%titles.length}},85)}
+
 </body>
 </html>
