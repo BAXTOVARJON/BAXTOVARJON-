@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Сидикзода Бахтовар | Full-Stack Web Studio</title>
+<style>
+:root{--bg:#060913;--s:rgba(17,25,40,.85);--b:rgba(56,189,248,.28);--p:#38bdf8;--g:#34d399;--t:#f8fafc;--m:#94a3b8}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{background:radial-gradient(circle at top right,#0f172a,#060913 65%);color:var(--t);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+#bg-cv{position:fixed;inset:0;z-index:0;pointer-events:none}
+.w{position:relative;z-index:1;max-width:1140px;width:100%;margin:0 auto;padding:18px;flex:1}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;background:var(--s);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:18px;margin-bottom:24px}
+.logo{font-weight:900;font-size:1.1rem;background:linear-gradient(90deg,var(--p),var(--g));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;background:rgba(0,0,0,.35);padding:5px;border-radius:12px}
+.tab{background:none;border:none;color:var(--m);padding:7px 11px;border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer;transition:.2s}
+.tab.act,.tab:hover{background:linear-gradient(135deg,var(--p),var(--g));color:#060913}
+.page{display:none;animation:fade .35s ease}.page.act{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.bento{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:820px){.bento{grid-template-columns:repeat(12,1fr)}.c8{grid-column:span 8}.c4{grid-column:span 4}.c6{grid-column:span 6}.c12{grid-column:span 12}}
+.box{background:var(--s);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:24px;box-shadow:0 15px 40px rgba(0,0,0,.45)}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;font-weight:700;color:var(--g);background:rgba(52,211,153,.1);padding:5px 12px;border-radius:99px;border:1px solid rgba(52,211,153,.3);margin-bottom:12px}
+h1{font-size:2.1rem;font-weight:900;line-height:1.15;margin-bottom:10px}@media(min-width:820px){h1{font-size:2.7rem}}
+p{color:var(--m);font-size:.93rem;line-height:1.6}
+.btn{background:linear-gradient(135deg,var(--p),var(--g));color:#060913;font-weight:800;padding:12px 20px;border-radius:12px;border:none;font-size:.88rem;cursor:pointer;display:inline-block;text-decoration:none}
+.btn2{background:rgba(255,255,255,.06);color:var(--t);font-weight:700;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);font-size:.88rem;cursor:pointer;text-decoration:none}
+.av{width:190px;height:190px;border-radius:24px;object-fit:cover;object-position:top;border:2px solid var(--p);margin-bottom:12px}
+.pr{font-size:1.45rem;font-weight:900;color:var(--p);margin:8px 0}
+.ul{list-style:none;margin:14px 0 20px;font-size:.85rem;color:var(--m)}.ul li{margin-bottom:7px}.ul li::before{content:"✓ ";color:var(--g);font-weight:bold}
+.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;align-items:center;justify-content:center;padding:15px}
+.mb{background:#0f172a;border:1px solid var(--b);border-radius:22px;max-width:420px;width:100%;padding:24px;position:relative}
+.inp{width:100%;padding:11px 13px;margin:6px 0 12px;border-radius:10px;background:#1e293b;border:1px solid rgba(255,255,255,.14);color:#fff}
+footer{position:relative;z-index:1;text-align:center;padding:20px;color:var(--m);font-size:.82rem;border-top:1px solid rgba(255,255,255,.08)}
+</style>
+</head>
+<body>
+<canvas id="bg-cv"></canvas>
+<div class="w">
+<header>
+  <div class="logo">&lt;B7.WEB /&gt;</div>
+  <div class="tabs">
+    <button class="tab act" onclick="pg('home',this)">🏠 Главная</button>
+    <button class="tab" onclick="pg('cases',this)">💼 Кейсы</button>
+    <button class="tab" onclick="pg('prices',this)">💎 Цены (TJS)</button>
+    <button class="tab" onclick="pg('srv',this)">🛠 Этапы</button>
+    <button class="tab" onclick="pg('faq',this)">❓ FAQ и Отзывы</button>
+    <button class="tab" onclick="pg('about',this)">👨‍💻 Обо мне</button>
+    <button class="tab" onclick="pg('term',this)">💻 Терминал</button>
+  </div>
+  <button class="btn" style="padding:8px 14px;font-size:.8rem" onclick="op('Новый проект')">Заказать ↗</button>
+</header>
+<div id="home" class="page act">
+  <div class="bento">
+    <div class="box c8" style="display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        <div class="badge">● ПРИНИМАЮ ЗАКАЗЫ В ДУШАНБЕ И ОНЛАЙН</div>
+        <h1>Сидикзода Бахтовар</h1>
+        <div id="live-role" style="font-family:monospace;color:var(--p);font-weight:700;min-height:24px;margin-bottom:10px">Full-Stack Веб-Разработчик</div>
+        <p style="margin-bottom:20px">Создаю современные веб-сайты, интернет-магазины, личные бренды и Telegram-ботов под ключ. Индивидуальный дизайн, высокая скорость и вывод вашего бизнеса в поиск Google за 3 дня.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <button class="btn" onclick="op('Разработка сайта под ключ')">Обсудить проект ↗</button>
+        <button class="btn2" onclick="pg('cases',document.querySelectorAll('.tab')[1])">Смотреть кейсы →</button>
+      </div>
+    </div>
+    <div class="box c4" style="text-align:center">
+      <img src="EBD9B198-B5F8-4DF3-BCA5-11654629D50E.jpeg" class="av" alt="Бахтовар">
+      <h3>Full-Stack Разработчик</h3>
+      <p style="font-size:.82rem;margin-top:4px">15+ готовых сайтов • 100% гарантия</p>
+    </div>
+    <div class="box c4"><h3 style="color:var(--p);margin-bottom:6px">⚡ Быстрый запуск</h3><p style="font-size:.85rem">Готовый сайт от 2 до 5 дней с подключением домена .COM или .TJ.</p></div>
+    <div class="box c4"><h3 style="color:var(--g);margin-bottom:6px">🔍 Вывод в Google</h3><p style="font-size:.85rem">Регистрация в Google Search Console, чтобы клиенты находили вас в поиске.</p></div>
+    <div class="box c4"><h3 style="color:#a78bfa;margin-bottom:6px">📱 Связь в 1 клик</h3><p style="font-size:.85rem">Интеграция заказов напрямую в ваш WhatsApp, Telegram и Instagram.</p></div>
+  </div>
+</div>
+<div id="cases" class="page">
+  <div class="bento">
+    <div class="box c6">
+      <div class="badge">🔍 Google Поиск • Индексировано</div>
+      <h3>ArusDomod.shop — Онлайн-каталог</h3>
+      <p style="margin:10px 0 18px">Полноценный интернет-магазин и каталог для свадебного салона. Удобный просмотр на смартфоне и быстрый заказ в WhatsApp.</p>
+      <div style="display:flex;gap:10px">
+        <button class="btn2" onclick="go('ad')">Открыть сайт ↗</button>
+        <button class="btn" onclick="op('Сайт по примеру ArusDomod.shop')">Заказать такой же</button>
+      </div>
+    </div>
+    <div class="box c6">
+      <div class="badge">🍽 Доставка и Меню • Под ключ</div>
+      <h3>Dushanbe Food — Сайт для ресторана</h3>
+      <p style="margin:10px 0 18px">Интерактивное меню с фото блюд, ценами в сомони, бронированием столиков и мгновенным оформлением доставки.</p>
+      <button class="btn" onclick="op('Сайт для ресторана / доставки')">Заказать такой же</button>
+    </div>
+    <div class="box c6">
+      <div class="badge">🏢 Бизнес-лендинг • SEO</div>
+      <h3>Корпоративный сайт компании</h3>
+      <p style="margin:10px 0 18px">Продающий одностраничный сайт с прайс-листом, отзывами клиентов и высокой конверсией из рекламы Instagram.</p>
+      <button class="btn" onclick="op('Корпоративный бизнес-сайт')">Заказать такой же</button>
+    </div>
+    <div class="box c6">
+      <div class="badge">👤 Личный бренд • Портфолио</div>
+      <h3>Сайт-визитка специалиста / блогера</h3>
+      <p style="margin:10px 0 18px">Стильный персональный сайт с фотогалереей, кнопками всех соцсетей и личным доменом .COM.</p>
+      <button class="btn" onclick="op('Личный сайт-портфолио')">Заказать такой же</button>
+    </div>
+  </div>
+</div>
+
+<div id="prices" class="page">
+  <div class="bento">
+    <div class="box c4">
+      <h3>Старт (Визитка)</h3>
+      <div class="pr">650 TJS <small style="font-size:.85rem;color:var(--m)">(~$60)</small></div>
+      <ul class="ul"><li>Уникальный современный дизайн</li><li>Адаптация под iPhone, Android и ПК</li><li>Кнопки WhatsApp, Instagram, Telegram</li><li>Добавление сайта в поиск Google</li></ul>
+      <button class="btn" style="width:100%" onclick="op('Тариф Старт (650 TJS)')">Выбрать тариф</button>
+    </div>
+    <div class="box c4" style="border:1.5px solid var(--p)">
+      <div class="badge">ХИТ ПРОДАЖ</div>
+      <h3>Бизнес / Магазин</h3>
+      <div class="pr">2 200 TJS <small style="font-size:.85rem;color:var(--m)">(~$200)</small></div>
+      <ul class="ul"><li>Многостраничный сайт или каталог</li><li>Корзина и форма приёма заявок</li><li>Интерактивные блоки и анимации</li><li>Помощь с доменом .COM / .TJ</li></ul>
+      <button class="btn" style="width:100%" onclick="op('Тариф Бизнес / Магазин (2 200 TJS)')">Заказать проект</button>
+    </div>
+    <div class="box c4">
+      <h3>VIP Под Ключ</h3>
+      <div class="pr">3 500+ TJS <small style="font-size:.85rem;color:var(--m)">(~$320+)</small></div>
+      <ul class="ul"><li>Сложный проект + Telegram-бот</li><li>Индивидуальный UI/UX дизайн</li><li>Полная SEO-оптимизация в Google</li><li>Техническая поддержка 30 дней</li></ul>
+      <button class="btn" style="width:100%" onclick="op('Тариф VIP Под Ключ (3 500+ TJS)')">Обсудить проект</button>
+    </div>
+  </div>
+</div>
+<div id="srv" class="page">
+  <div class="bento">
+    <div class="box c12">
+      <h2 style="color:var(--p);margin-bottom:6px">Как мы создаём ваш проект (4 этапа)</h2>
+      <p>Прозрачный процесс работы от первой идеи до запуска вашего сайта в поиске Google.</p>
+    </div>
+    <div class="box c6"><div class="badge">ЭТАП 01</div><h3 style="margin-bottom:8px">Анализ и прототип</h3><p>Изучаем ваш бизнес, подбираем структуру, цвета и функции, которые принесут максимум клиентов.</p></div>
+    <div class="box c6"><div class="badge">ЭТАП 02</div><h3 style="margin-bottom:8px">Современный UI/UX дизайн</h3><p>Создаём стильный интерфейс с 3D-эффектами, удобный как на iPhone/Android, так и на компьютерах.</p></div>
+    <div class="box c6"><div class="badge">ЭТАП 03</div><h3 style="margin-bottom:8px">Программирование и интеграции</h3><p>Пишем чистый код, подключаем корзину, формы заявок, кнопки WhatsApp, Telegram и Instagram.</p></div>
+    <div class="box c6"><div class="badge">ЭТАП 04</div><h3 style="margin-bottom:8px">Запуск, домен и Google SEO</h3><p>Помогаем оформить личный домен (.COM или .TJ), настраиваем SSL-защиту и добавляем сайт в Google.</p></div>
+  </div>
+</div>
+
+<div id="faq" class="page">
+  <div class="bento">
+    <div class="box c6">
+      <h3 style="color:var(--p);margin-bottom:14px">Частые вопросы (FAQ)</h3>
+      <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)"><strong>⏱ За сколько дней будет готов сайт?</strong><p style="font-size:.85rem;margin-top:4px">Визитка или лендинг — 2–3 дня. Интернет-магазин или проект с ботом — 4–7 дней.</p></div>
+      <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)"><strong>🌐 Поможете купить домен .COM / .TJ?</strong><p style="font-size:.85rem;margin-top:4px">Да, полностью помогаю с регистрацией домена на ваше имя, подключением хостинга и выводом в Google.</p></div>
+      <div><strong>🛠 Есть ли гарантия после сдачи?</strong><p style="font-size:.85rem;margin-top:4px">Да, 30 дней бесплатной технической поддержки и консультаций по работе сайта.</p></div>
+    </div>
+    <div class="box c6" style="display:flex;flex-direction:column;gap:12px">
+      <h3 style="color:var(--g);margin-bottom:2px">Отзывы клиентов</h3>
+      <div style="background:rgba(255,255,255,.04);padding:14px;border-radius:14px"><div style="color:#facc15;font-size:.85rem">★★★★★</div><p style="font-size:.84rem;margin:6px 0">«Бахтовар сделал сайт для нашего магазина за 3 дня. Дизайн пушка, клиенты сразу начали писать в WhatsApp!»</p><strong style="font-size:.8rem;color:var(--p)">— Амиршоҳ, Душанбе</strong></div>
+      <div style="background:rgba(255,255,255,.04);padding:14px;border-radius:14px"><div style="color:#facc15;font-size:.85rem">★★★★★</div><p style="font-size:.84rem;margin:6px 0">«Очень ответственный программист. Настроил домен, SEO в Google и Telegram-бота под ключ.»</p><strong style="font-size:.8rem;color:var(--p)">— Фаррух, Предприниматель</strong></div>
+      <div style="background:rgba(255,255,255,.04);padding:14px;border-radius:14px"><div style="color:#facc15;font-size:.85rem">★★★★★</div><p style="font-size:.84rem;margin:6px 0">«Заказывал сайт-портфолио. Всё работает быстро, выглядит дорого и современно.»</p><strong style="font-size:.8rem;color:var(--p)">— Дилшод, Бизнес-проект</strong></div>
+    </div>
+  </div>
+</div>
+<div id="about" class="page">
+  <div class="bento">
+    <div class="box c4" style="text-align:center">
+      <img src="03D64FEF-A244-4AD1-B508-393E3FB5D9A5.jpeg" class="av" style="height:240px" alt="Сидикзода Бахтовар">
+      <h3>Сидикзода Бахтовар</h3>
+      <p style="font-size:.84rem;margin-top:4px">Душанбе, Таджикистан</p>
+    </div>
+    <div class="box c8">
+      <h2 style="color:var(--p);margin-bottom:12px">Обо мне и моих контактах</h2>
+      <p style="margin-bottom:16px">Я занимаюсь профессиональной разработкой веб-сайтов и цифровых решений для бизнеса. Моя цель — сделать так, чтобы ваш сайт не просто красиво выглядел, а приносил реальных клиентов из Google и Instagram.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px">
+        <button class="btn2" onclick="go('ig')">📸 Instagram (@sidikzoda.b)</button>
+        <button class="btn2" onclick="go('tg')">✈️ Telegram (@Baxtovarjon)</button>
+        <button class="btn2" onclick="go('wa')">💬 WhatsApp (+992 988 99 99 35)</button>
+      </div>
+      <button class="btn" onclick="op('Консультация по созданию сайта')">Написать мне прямо сейчас ↗</button>
+    </div>
+  </div>
+</div>
+
+<div id="term" class="page">
+  <div class="box" style="background:#050811;border:1px solid var(--g);font-family:monospace">
+    <div style="display:flex;gap:6px;margin-bottom:14px"><span style="width:12px;height:12px;border-radius:50%;background:#ef4444;display:inline-block"></span><span style="width:12px;height:12px;border-radius:50%;background:#f59e0b;display:inline-block"></span><span style="width:12px;height:12px;border-radius:50%;background:#10b981;display:inline-block"></span><span style="color:var(--m);font-size:.8rem;margin-left:8px">baxtovarjon@dushanbe-server:~</span></div>
+    <p style="color:var(--g);margin-bottom:14px">Нажмите на команду ниже для запуска диагностики:</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+      <button class="btn2" style="font-family:monospace;font-size:.82rem" onclick="cmd('who')">$ whoami</button>
+      <button class="btn2" style="font-family:monospace;font-size:.82rem" onclick="cmd('skl')">$ cat skills.txt</button>
+      <button class="btn2" style="font-family:monospace;font-size:.82rem" onclick="cmd('sts')">$ ping status</button>
+    </div>
+    <div id="tout" style="background:rgba(0,0,0,.5);padding:16px;border-radius:12px;color:#a7f3d0;min-height:90px;white-space:pre-line">Система готова к работе...</div>
+  </div>
+</div>
+</div>
+<footer>SIDIKZODA BAXTOVAR — РАЗРАБОТКА ВЕБ-САЙТОВ ПОД КЛЮЧ • © 2026</footer>
+<div class="mod" id="md"><div class="mb"><button onclick="cl()" style="position:absolute;top:14px;right:16px;background:none;border:none;color:#94a3b8;font-size:1.3rem;cursor:pointer">✕</button><h3 style="margin-bottom:10px;color:var(--p)">Оформить заказ</h3><input id="sv" class="inp" readonly><input id="nm" class="inp" placeholder="Ваше имя"><input id="ph" class="inp" placeholder="Ваш телефон или @username"><button class="btn" style="width:100%;margin-bottom:8px" onclick="wa()">Отправить в WhatsApp 💬</button><button class="btn2" style="width:100%" onclick="go('tg')">Написать в Telegram ✈️</button></div></div>
+<script>
+const H="https://";
+function pg(id,btn){document.querySelectorAll(".page").forEach(p=>p.classList.remove("act"));document.querySelectorAll(".tab").forEach(t=>t.classList.remove("act"));document.getElementById(id).classList.add("act");if(btn)btn.classList.add("act")}
+function go(k){const u={ig:H+"https://instagram.com",tg:H+"t.me/Baxtovarjon",wa:H+"wa.me/992988999935",ad:H+"arusdomod.shop"};window.open(u[k],"_blank")}
+function op(s){document.getElementById("sv").value=s;document.getElementById("md").style.display="flex"}
+function cl(){document.getElementById("md").style.display="none"}
+function wa(){let s=document.getElementById("sv").value,n=document.getElementById("nm").value||"Клиент",p=document.getElementById("ph").value||"-";window.open(H+"wa.me/992988999935?text="+encodeURIComponent("Здравствуйте, Бахтовар! Заказ: "+s+". Имя: "+n+", Контакт: "+p),"_blank")}
+function cmd(k){const m={who:"Имя: Сидикзода Бахтовар\nГород: Душанбе, Таджикистан\nОпыт: Разработка сайтов, магазинов и ботов под ключ.",skl:"Стек: HTML5, CSS3, JavaScript, React, Python, Telegram API, Vercel, SEO.",sts:"Статус: Свободен для новых проектов!\nWhatsApp: +992 988 99 99 35\nTelegram: @Baxtovarjon"};document.getElementById("tout").textContent=m[k]}
+const cv=document.getElementById("bg-cv"),ctx=cv.getContext("2d");let w,h,pts=[];
+function rsz(){w=cv.width=innerWidth;h=cv.height=innerHeight}addEventListener("resize",rsz);rsz();
+for(let i=0;i<55;i++)pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6});
+(function loop(){ctx.clearRect(0,0,w,h);for(let i=0;i<pts.length;i++){let p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,7);ctx.fillStyle="rgba(56,189,248,0.75)";ctx.fill();for(let j=i+1;j<pts.length;j++){let q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<125){ctx.beginPath();ctx.strokeStyle="rgba(52,211,153,"+(1-d/125)*0.45+")";ctx.lineWidth=.6;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}}requestAnimationFrame(loop)})();
+const rl=["Full-Stack Веб-Разработчик","Создание сайтов под ключ в Душанбе","Вывод вашего бизнеса в поиск Google","Интернет-магазины и Telegram-боты"];
+let ti=0,ci=0,del=false,lr=document.getElementById("live-role");
+setInterval(()=>{let cur=rl[ti];lr.textContent=del?cur.slice(0,--ci):cur.slice(0,++ci);if(!del&&ci===cur.length)del=true;else if(del&&ci===0){del=false;ti=(ti+1)%rl.length}},85);
+</script>
+</body>
+</html>
